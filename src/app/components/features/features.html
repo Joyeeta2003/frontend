@@ -3,94 +3,92 @@
     <header class="wf-features__header" appRevealOnScroll>
       <p class="wf-features__eyebrow">CORE CAPABILITIES</p>
       <h2 class="wf-features__title" id="wf-features-heading">
-        Every studio workflow, structured without clutter.
+        Every studio workflow, stacked in order.
       </h2>
       <p class="wf-features__subtitle">
-        Nine purpose-built modules connecting inquiries, day-wise crew assignments,
-        and final gallery delivery.
+        Scroll through the five operational layers of WedFlow CRM—from the
+        first client inquiry and package setup to crew dispatch and archive delivery.
       </p>
     </header>
 
-    <div class="wf-features__grid">
-      @for (feature of features; track feature.code; let idx = $index) {
+    <div class="wf-features__stack">
+      @for (card of cards; track card.code; let idx = $index) {
         <article
+          #stackCard
           class="wf-features__card"
-          appRevealOnScroll
-          [revealDelay]="idx * 45"
+          [style.--card-index]="idx"
+          [style.z-index]="idx + 1"
+          [style.transform]="'scale(' + cardScales()[idx] + ')'"
+          [style.opacity]="cardOpacities()[idx]"
         >
-          <div class="wf-features__card-top">
-            <span class="wf-features__index">{{ feature.code }}</span>
-            <span class="wf-features__icon-box" aria-hidden="true">
-              @switch (feature.icon) {
-                @case ('bookings') {
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                    <rect x="3" y="4" width="18" height="18" rx="2" />
-                    <line x1="16" y1="2" x2="16" y2="6" />
-                    <line x1="8" y1="2" x2="8" y2="6" />
-                    <line x1="3" y1="10" x2="21" y2="10" />
-                  </svg>
-                }
-                @case ('packages') {
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" />
-                    <path d="m3.3 7 8.7 5 8.7-5" />
-                    <path d="M12 22V12" />
-                  </svg>
-                }
-                @case ('clients') {
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
-                    <circle cx="9" cy="7" r="4" />
-                    <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
-                    <path d="M16 3.13a4 4 0 0 1 0 7.75" />
-                  </svg>
-                }
-                @case ('crew') {
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                    <rect x="3" y="3" width="7" height="9" rx="1" />
-                    <rect x="14" y="3" width="7" height="5" rx="1" />
-                    <rect x="14" y="12" width="7" height="9" rx="1" />
-                    <rect x="3" y="16" width="7" height="5" rx="1" />
-                  </svg>
-                }
-                @case ('roles') {
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-                    <path d="m9 12 2 2 4-4" />
-                  </svg>
-                }
-                @case ('marketplace') {
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                    <circle cx="11" cy="11" r="8" />
-                    <path d="m21 21-4.3-4.3" />
-                  </svg>
-                }
-                @case ('storage') {
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                    <ellipse cx="12" cy="5" rx="9" ry="3" />
-                    <path d="M3 5v14a9 3 0 0 0 18 0V5" />
-                    <path d="M3 12a9 3 0 0 0 18 0" />
-                  </svg>
-                }
-                @case ('admin') {
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                    <rect x="3" y="3" width="18" height="18" rx="2" />
-                    <path d="M3 9h18" />
-                    <path d="M9 21V9" />
-                  </svg>
-                }
-                @case ('automation') {
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                    <rect width="20" height="16" x="2" y="4" rx="2" />
-                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
-                  </svg>
-                }
-              }
+          <div class="wf-features__card-bar">
+            <span class="wf-features__card-eyebrow">
+              {{ card.code }} &middot; {{ card.category }}
+            </span>
+
+            <span class="wf-features__metric">
+              <span class="wf-features__metric-label">{{ card.metricLabel }}:</span>
+              <strong class="wf-features__metric-value">{{ card.metricValue }}</strong>
             </span>
           </div>
 
-          <h3 class="wf-features__card-title">{{ feature.title }}</h3>
-          <p class="wf-features__card-desc">{{ feature.description }}</p>
+          <div class="wf-features__card-body">
+            <div class="wf-features__card-main">
+              <div class="wf-features__icon-box" aria-hidden="true">
+                @switch (card.icon) {
+                  @case ('bookings') {
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="3" y="4" width="18" height="18" rx="2" />
+                      <line x1="16" y1="2" x2="16" y2="6" />
+                      <line x1="8" y1="2" x2="8" y2="6" />
+                      <line x1="3" y1="10" x2="21" y2="10" />
+                    </svg>
+                  }
+                  @case ('packages') {
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" />
+                      <path d="m3.3 7 8.7 5 8.7-5" />
+                      <path d="M12 22V12" />
+                    </svg>
+                  }
+                  @case ('crew') {
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                      <circle cx="9" cy="7" r="4" />
+                      <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                      <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                    </svg>
+                  }
+                  @case ('storage') {
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                      <ellipse cx="12" cy="5" rx="9" ry="3" />
+                      <path d="M3 5v14a9 3 0 0 0 18 0V5" />
+                      <path d="M3 12a9 3 0 0 0 18 0" />
+                    </svg>
+                  }
+                  @case ('admin') {
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="3" y="3" width="18" height="18" rx="2" />
+                      <path d="M3 9h18" />
+                      <path d="M9 21V9" />
+                    </svg>
+                  }
+                }
+              </div>
+
+              <h3 class="wf-features__card-title">{{ card.title }}</h3>
+              <p class="wf-features__card-desc">{{ card.description }}</p>
+            </div>
+
+            <ul class="wf-features__highlights">
+              @for (item of card.highlights; track item) {
+                <li class="wf-features__highlight-item">
+                  <span class="wf-features__highlight-dot" aria-hidden="true"></span>
+                  <span>{{ item }}</span>
+                </li>
+              }
+            </ul>
+          </div>
         </article>
       }
     </div>

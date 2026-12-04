@@ -1,0 +1,69 @@
+<footer class="wf-footer">
+  <div class="wf-footer__container">
+    <div class="wf-footer__grid">
+      <div class="wf-footer__brand-col">
+        <a class="wf-footer__brand" href="#top">
+          @if (!logoLoadFailed()) {
+            <img
+              class="wf-footer__logo"
+              src="assests/images/wedflow-logo.png"
+              alt="WedFlow CRM"
+              (error)="onLogoError()"
+            />
+          } @else {
+            <span class="wf-footer__logo-fallback" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z" />
+                <circle cx="12" cy="13" r="3" />
+              </svg>
+            </span>
+          }
+          <span class="wf-footer__wordmark">WedFlow CRM</span>
+        </a>
+
+        <p class="wf-footer__tagline">
+          All-in-one workflow and studio ledger built for wedding photography
+          and cinematography teams.
+        </p>
+        <p class="wf-footer__powered">
+          Powered by <strong>MAHAKARSHAN TECHNOLOGIES</strong>
+        </p>
+      </div>
+
+      <div class="wf-footer__col">
+        <h3 class="wf-footer__col-title">PRODUCT</h3>
+        <ul class="wf-footer__list">
+          <li><a class="wf-footer__link" href="#features">Workflow</a></li>
+          <li><a class="wf-footer__link" href="#dashboard-preview">Preview</a></li>
+          <li><a class="wf-footer__link" href="#pricing">Pricing</a></li>
+          <li><a class="wf-footer__link" href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+
+      <div class="wf-footer__col">
+        <h3 class="wf-footer__col-title">ACCESS</h3>
+        <ul class="wf-footer__list">
+          <li><a class="wf-footer__link" routerLink="/login">Studio Sign In</a></li>
+          <li><a class="wf-footer__link" routerLink="/freelancerlogin">Freelancer Login</a></li>
+          <li><a class="wf-footer__link" routerLink="/freelancer-register">Join Talent Network</a></li>
+        </ul>
+      </div>
+
+      <div class="wf-footer__col">
+        <h3 class="wf-footer__col-title">CONTACT &amp; LEGAL</h3>
+        <ul class="wf-footer__list">
+          <li><a class="wf-footer__link" href="mailto:hello@wedflowcrm.com">hello@wedflowcrm.com</a></li>
+          <li><a class="wf-footer__link" href="tel:7980510164">7980510164</a></li>
+          <li><a class="wf-footer__link" href="/terms-and-conditions">Terms &amp; Conditions</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="wf-footer__bottom">
+      <p class="wf-footer__copyright">
+        &copy; {{ currentYear }} MAHAKARSHAN TECHNOLOGIES. All rights reserved.
+      </p>
+      <p class="wf-footer__brand-note">WedFlow CRM</p>
+    </div>
+  </div>
+</footer>

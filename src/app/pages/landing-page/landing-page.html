@@ -7,7 +7,7 @@
       (watchDemoRequested)="onWatchDemo()"
     ></app-hero>
 
-    @defer (on viewport) {
+    @defer (on viewport; prefetch on idle) {
       <app-features></app-features>
     } @placeholder {
       <div class="wf-defer-skeleton" aria-hidden="true">
@@ -15,12 +15,61 @@
       </div>
     }
 
-    @defer (on viewport) {
+    @defer (on viewport; prefetch on idle) {
       <app-dashboard></app-dashboard>
     } @placeholder {
       <div class="wf-defer-skeleton" aria-hidden="true">
         <div class="wf-defer-skeleton__bar"></div>
       </div>
     }
+
+    @defer (on viewport; prefetch on idle) {
+      <app-pricing (planSelected)="onOpenEnquiry($event)"></app-pricing>
+    } @placeholder {
+      <div class="wf-defer-skeleton" aria-hidden="true">
+        <div class="wf-defer-skeleton__bar"></div>
+      </div>
+    }
+
+    @defer (on viewport; prefetch on idle) {
+      <app-testimonials></app-testimonials>
+    } @placeholder {
+      <div class="wf-defer-skeleton" aria-hidden="true">
+        <div class="wf-defer-skeleton__bar"></div>
+      </div>
+    }
+
+    @defer (on viewport; prefetch on idle) {
+      <app-faq></app-faq>
+    } @placeholder {
+      <div class="wf-defer-skeleton" aria-hidden="true">
+        <div class="wf-defer-skeleton__bar"></div>
+      </div>
+    }
+
+    @defer (on viewport; prefetch on idle) {
+      <app-cta
+        (openEnquiryRequested)="onOpenEnquiry()"
+        (exploreWorkspaceRequested)="onWatchDemo()"
+      ></app-cta>
+    } @placeholder {
+      <div class="wf-defer-skeleton" aria-hidden="true">
+        <div class="wf-defer-skeleton__bar"></div>
+      </div>
+    }
   </main>
+
+  @defer (on viewport; prefetch on idle) {
+    <app-footer></app-footer>
+  } @placeholder {
+    <div class="wf-defer-skeleton" aria-hidden="true">
+      <div class="wf-defer-skeleton__bar"></div>
+    </div>
+  }
+
+  @if (toastMessage()) {
+    <div class="wf-landing__toast" role="status" aria-live="polite">
+      {{ toastMessage() }}
+    </div>
+  }
 </div>
