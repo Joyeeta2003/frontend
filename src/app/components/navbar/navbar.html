@@ -1,0 +1,91 @@
+<header class="wf-navbar">
+  <div class="wf-navbar__container">
+    <a class="wf-navbar__brand" href="#top" (click)="closeMobileMenu()">
+      @if (!logoLoadFailed()) {
+        <img
+          class="wf-navbar__logo"
+          src="assests/images/wedflow-logo.png"
+          alt="WedFlow CRM"
+          (error)="onLogoError()"
+        />
+      } @else {
+        <span class="wf-navbar__logo-fallback" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z" />
+            <circle cx="12" cy="13" r="3" />
+          </svg>
+        </span>
+      }
+      <span class="wf-navbar__wordmark">
+        WedFlow <span class="wf-navbar__wordmark-accent">CRM</span>
+      </span>
+    </a>
+
+    <nav class="wf-navbar__nav" aria-label="Primary navigation">
+      <a class="wf-navbar__nav-link" href="#features">Workflow</a>
+      <a class="wf-navbar__nav-link" href="#dashboard-preview">Preview</a>
+      <a class="wf-navbar__nav-link" href="#pricing">Pricing</a>
+      <a class="wf-navbar__nav-link" href="#faq">FAQ</a>
+    </nav>
+
+    <div class="wf-navbar__actions">
+      <button
+        type="button"
+        routerLink="/freelancerlogin"
+        class="wf-navbar__btn wf-navbar__btn--ghost"
+      >
+        Freelancer Login
+      </button>
+      <button
+        type="button"
+        routerLink="/login"
+        class="wf-navbar__btn wf-navbar__btn--primary"
+      >
+        Sign In
+      </button>
+    </div>
+
+    <div class="wf-navbar__mobile-controls">
+      <button
+        type="button"
+        routerLink="/login"
+        class="wf-navbar__btn wf-navbar__btn--primary wf-navbar__btn--compact"
+      >
+        Sign In
+      </button>
+      <button
+        type="button"
+        class="wf-navbar__menu-toggle"
+        [attr.aria-expanded]="isMobileMenuOpen()"
+        aria-label="Toggle navigation menu"
+        (click)="toggleMobileMenu()"
+      >
+        <span
+          class="wf-navbar__menu-icon"
+          [class.wf-navbar__menu-icon--open]="isMobileMenuOpen()"
+        ></span>
+      </button>
+    </div>
+  </div>
+
+  @if (isMobileMenuOpen()) {
+    <div class="wf-navbar__mobile-drawer">
+      <nav class="wf-navbar__mobile-nav" aria-label="Mobile navigation">
+        <a class="wf-navbar__mobile-link" href="#features" (click)="closeMobileMenu()">Workflow</a>
+        <a class="wf-navbar__mobile-link" href="#dashboard-preview" (click)="closeMobileMenu()">Preview</a>
+        <a class="wf-navbar__mobile-link" href="#pricing" (click)="closeMobileMenu()">Pricing</a>
+        <a class="wf-navbar__mobile-link" href="#faq" (click)="closeMobileMenu()">FAQ</a>
+      </nav>
+      <div class="wf-navbar__mobile-actions">
+        <button
+          type="button"
+          routerLink="/freelancerlogin"
+          class="wf-navbar__btn wf-navbar__btn--secondary wf-navbar__btn--full"
+          (click)="closeMobileMenu()"
+        >
+          Freelancer Login
+        </button>
+      </div>
+    </div>
+  }
+</header>

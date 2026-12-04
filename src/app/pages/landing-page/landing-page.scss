@@ -1,0 +1,9 @@
+.wf-landing {
+  min-height: 100vh;
+  background-color: var(--wf-bg-canvas);
+  color: var(--wf-text-primary);
+
+  &__main {
+    width: 100%;
+  }
+}

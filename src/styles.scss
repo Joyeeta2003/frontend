@@ -1,0 +1,93 @@
+@import './theme.css';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+html,
+body {
+  min-height: 100%;
+  width: 100%;
+  background-color: var(--wf-bg-canvas);
+  color: var(--wf-text-primary);
+  font-family: var(--wf-font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.55;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+a {
+  color: inherit;
+}
+
+button:not([role='switch']),
+[role='button'],
+[role='tab'] {
+  min-height: 44px;
+}
+
+/* Lazy-loading progressive reveal */
+.wf-reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+
+  &--visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.wf-defer-skeleton {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 4rem 2rem;
+
+  &__bar {
+    height: 180px;
+    border-radius: var(--wf-radius-lg);
+    background-color: var(--wf-bg-subtle);
+    border: 1px solid var(--wf-border-hairline);
+    animation: wfPulse 1.6s ease-in-out infinite;
+  }
+}
+
+@keyframes wfPulse {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 0.9;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wf-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .wf-defer-skeleton__bar {
+    animation: none;
+  }
+}

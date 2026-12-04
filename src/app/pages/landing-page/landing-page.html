@@ -1,0 +1,26 @@
+<div class="wf-landing" id="top">
+  <app-navbar></app-navbar>
+
+  <main class="wf-landing__main">
+    <app-hero
+      (openEnquiryRequested)="onOpenEnquiry()"
+      (watchDemoRequested)="onWatchDemo()"
+    ></app-hero>
+
+    @defer (on viewport) {
+      <app-features></app-features>
+    } @placeholder {
+      <div class="wf-defer-skeleton" aria-hidden="true">
+        <div class="wf-defer-skeleton__bar"></div>
+      </div>
+    }
+
+    @defer (on viewport) {
+      <app-dashboard></app-dashboard>
+    } @placeholder {
+      <div class="wf-defer-skeleton" aria-hidden="true">
+        <div class="wf-defer-skeleton__bar"></div>
+      </div>
+    }
+  </main>
+</div>
