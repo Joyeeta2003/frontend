@@ -12,33 +12,54 @@
         </p>
       </div>
 
-      <div class="wf-pricing__billing">
-        <span
-          class="wf-pricing__billing-label"
-          [class.wf-pricing__billing-label--active]="!isAnnual()"
-        >
-          Monthly
-        </span>
+      <div class="wf-pricing__controls">
+        <div class="wf-pricing__currency" role="group" [attr.aria-label]="regionLabel()">
+          <button
+            type="button"
+            class="wf-pricing__currency-btn"
+            [class.wf-pricing__currency-btn--active]="currency() === 'INR'"
+            (click)="setCurrency('INR')"
+          >
+            India (INR &#8377;)
+          </button>
+          <button
+            type="button"
+            class="wf-pricing__currency-btn"
+            [class.wf-pricing__currency-btn--active]="currency() === 'USD'"
+            (click)="setCurrency('USD')"
+          >
+            Global (USD $)
+          </button>
+        </div>
 
-        <button
-          type="button"
-          role="switch"
-          class="wf-pricing__switch"
-          [class.wf-pricing__switch--annual]="isAnnual()"
-          [attr.aria-checked]="isAnnual()"
-          aria-label="Toggle annual billing"
-          (click)="toggleBilling()"
-        >
-          <span class="wf-pricing__switch-thumb"></span>
-        </button>
+        <div class="wf-pricing__billing">
+          <span
+            class="wf-pricing__billing-label"
+            [class.wf-pricing__billing-label--active]="!isAnnual()"
+          >
+            Monthly
+          </span>
 
-        <span
-          class="wf-pricing__billing-label"
-          [class.wf-pricing__billing-label--active]="isAnnual()"
-        >
-          Annual
-        </span>
-        <span class="wf-pricing__save-pill">Save 20%</span>
+          <button
+            type="button"
+            role="switch"
+            class="wf-pricing__switch"
+            [class.wf-pricing__switch--annual]="isAnnual()"
+            [attr.aria-checked]="isAnnual()"
+            aria-label="Toggle annual billing"
+            (click)="toggleBilling()"
+          >
+            <span class="wf-pricing__switch-thumb"></span>
+          </button>
+
+          <span
+            class="wf-pricing__billing-label"
+            [class.wf-pricing__billing-label--active]="isAnnual()"
+          >
+            Annual
+          </span>
+          <span class="wf-pricing__save-pill">Save 20%</span>
+        </div>
       </div>
     </header>
 
@@ -61,17 +82,15 @@
           <p class="wf-pricing__tier-summary">{{ tier.summary }}</p>
 
           <div class="wf-pricing__price-row">
-            <span class="wf-pricing__price">
-              ${{ isAnnual() ? tier.annualPrice : tier.monthlyPrice }}
-            </span>
+            <span class="wf-pricing__price">{{ getDisplayPrice(tier) }}</span>
             <span class="wf-pricing__period">/month</span>
           </div>
 
           <p class="wf-pricing__billing-note">
             @if (isAnnual()) {
-              Billed annually &middot; cancel anytime
+              Billed annually in {{ currency() }} &middot; cancel anytime
             } @else {
-              Billed monthly &middot; switch anytime
+              Billed monthly in {{ currency() }} &middot; switch anytime
             }
           </p>
 

@@ -48,6 +48,40 @@
     color: var(--wf-text-secondary);
   }
 
+  &__controls {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.625rem;
+  }
+
+  &__currency {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.25rem;
+    background-color: var(--wf-bg-surface);
+    border: 1px solid var(--wf-border-hairline);
+    border-radius: var(--wf-radius-full);
+    gap: 0.25rem;
+  }
+
+  &__currency-btn {
+    min-height: 44px;
+    padding: 0 0.875rem;
+    border-radius: var(--wf-radius-full);
+    border: 0;
+    background: transparent;
+    color: var(--wf-text-secondary);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    cursor: pointer;
+
+    &--active {
+      background-color: var(--wf-accent);
+      color: var(--wf-on-accent);
+    }
+  }
+
   &__billing {
     display: inline-flex;
     align-items: center;
@@ -280,6 +314,10 @@
 
 @media (max-width: 960px) {
   .wf-pricing {
+    &__controls {
+      align-items: flex-start;
+    }
+
     &__grid {
       grid-template-columns: 1fr;
       max-width: 520px;

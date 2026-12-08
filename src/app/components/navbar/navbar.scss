@@ -78,8 +78,9 @@
     transition: color 0.18s ease;
     padding: 0.5rem 0;
 
-    &:hover {
-      color: var(--wf-text-primary);
+    &:hover,
+    &--active {
+      color: var(--wf-accent);
     }
   }
 
@@ -237,8 +238,10 @@
     text-decoration: none;
     border-radius: var(--wf-radius-sm);
 
-    &:hover {
+    &:hover,
+    &--active {
       background: var(--wf-bg-canvas);
+      color: var(--wf-accent);
     }
   }
 

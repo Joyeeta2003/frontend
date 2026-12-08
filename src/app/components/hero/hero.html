@@ -1,4 +1,16 @@
 <section class="wf-hero" aria-labelledby="wf-hero-heading">
+  @if (!heroImageFailed()) {
+    <div class="wf-hero__backdrop" aria-hidden="true">
+      <img
+        class="wf-hero__bg-image"
+        src="assests/images/hero-wedding.jpg"
+        alt=""
+        (error)="onHeroImageError()"
+      />
+      <div class="wf-hero__bg-veil"></div>
+    </div>
+  }
+
   <div class="wf-hero__container" appRevealOnScroll>
     <p class="wf-hero__eyebrow">FOR WEDDING PHOTOGRAPHY &amp; FILM STUDIOS</p>
 
@@ -43,11 +55,13 @@
       </button>
     </div>
 
-    <p class="wf-hero__talent-note">
-      Freelance photographer or editor?
-      <a class="wf-hero__talent-link" routerLink="/freelancer-register">
-        Join Talent Network &rarr;
-      </a>
-    </p>
+    @if (showTalentLink) {
+      <p class="wf-hero__talent-note">
+        Freelance photographer or editor?
+        <a class="wf-hero__talent-link" routerLink="/freelancer-register">
+          Join Talent Network &rarr;
+        </a>
+      </p>
+    }
   </div>
 </section>

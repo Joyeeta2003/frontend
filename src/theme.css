@@ -9,6 +9,18 @@
   --wf-bg-surface: #ffffff;
   --wf-bg-subtle: #f3f0ea;
   --wf-navbar-bg: rgba(250, 248, 245, 0.92);
+  --wf-hero-veil: linear-gradient(
+      180deg,
+      rgba(250, 248, 245, 0.18) 0%,
+      rgba(250, 248, 245, 0.28) 72%,
+      rgba(250, 248, 245, 0.94) 100%
+    ),
+    radial-gradient(
+      ellipse 64% 62% at 50% 48%,
+      rgba(250, 248, 245, 0.82) 0%,
+      rgba(250, 248, 245, 0.56) 62%,
+      rgba(250, 248, 245, 0.14) 100%
+    );
 
   /* Typography */
   --wf-text-primary: #1c1917;

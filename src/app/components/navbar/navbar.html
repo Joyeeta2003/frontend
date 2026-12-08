@@ -1,6 +1,6 @@
 <header class="wf-navbar">
   <div class="wf-navbar__container">
-    <a class="wf-navbar__brand" href="#top" (click)="closeMobileMenu()">
+    <a class="wf-navbar__brand" routerLink="/" (click)="closeMobileMenu()">
       @if (!logoLoadFailed()) {
         <img
           class="wf-navbar__logo"
@@ -22,10 +22,17 @@
     </a>
 
     <nav class="wf-navbar__nav" aria-label="Primary navigation">
-      <a class="wf-navbar__nav-link" href="#features">Workflow</a>
-      <a class="wf-navbar__nav-link" href="#dashboard-preview">Preview</a>
-      <a class="wf-navbar__nav-link" href="#pricing">Pricing</a>
-      <a class="wf-navbar__nav-link" href="#faq">FAQ</a>
+      <a class="wf-navbar__nav-link" routerLink="/" fragment="features">Workflow</a>
+      <a class="wf-navbar__nav-link" routerLink="/" fragment="dashboard-preview">Preview</a>
+      <a class="wf-navbar__nav-link" routerLink="/" fragment="pricing">Pricing</a>
+      <a class="wf-navbar__nav-link" routerLink="/" fragment="faq">FAQ</a>
+      <a
+        class="wf-navbar__nav-link"
+        routerLink="/blog"
+        routerLinkActive="wf-navbar__nav-link--active"
+      >
+        Blog
+      </a>
     </nav>
 
     <div class="wf-navbar__actions">
@@ -71,10 +78,18 @@
   @if (isMobileMenuOpen()) {
     <div class="wf-navbar__mobile-drawer">
       <nav class="wf-navbar__mobile-nav" aria-label="Mobile navigation">
-        <a class="wf-navbar__mobile-link" href="#features" (click)="closeMobileMenu()">Workflow</a>
-        <a class="wf-navbar__mobile-link" href="#dashboard-preview" (click)="closeMobileMenu()">Preview</a>
-        <a class="wf-navbar__mobile-link" href="#pricing" (click)="closeMobileMenu()">Pricing</a>
-        <a class="wf-navbar__mobile-link" href="#faq" (click)="closeMobileMenu()">FAQ</a>
+        <a class="wf-navbar__mobile-link" routerLink="/" fragment="features" (click)="closeMobileMenu()">Workflow</a>
+        <a class="wf-navbar__mobile-link" routerLink="/" fragment="dashboard-preview" (click)="closeMobileMenu()">Preview</a>
+        <a class="wf-navbar__mobile-link" routerLink="/" fragment="pricing" (click)="closeMobileMenu()">Pricing</a>
+        <a class="wf-navbar__mobile-link" routerLink="/" fragment="faq" (click)="closeMobileMenu()">FAQ</a>
+        <a
+          class="wf-navbar__mobile-link"
+          routerLink="/blog"
+          routerLinkActive="wf-navbar__mobile-link--active"
+          (click)="closeMobileMenu()"
+        >
+          Blog
+        </a>
       </nav>
       <div class="wf-navbar__mobile-actions">
         <button

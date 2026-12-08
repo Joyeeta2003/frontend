@@ -8,6 +8,15 @@ export const routes: Routes = [
     pathMatch: 'full',
   },
   {
+    path: 'workflow/:slug',
+    loadComponent: () =>
+      import('./pages/workflow-detail/workflow-detail').then((m) => m.WorkflowDetail),
+  },
+  {
+    path: 'blog',
+    loadComponent: () => import('./pages/blog/blog').then((m) => m.Blog),
+  },
+  {
     path: '**',
     redirectTo: '',
   },
