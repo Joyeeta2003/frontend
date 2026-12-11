@@ -21,6 +21,7 @@ import { Cta } from '../../components/cta/cta';
 import { Policies } from '../../components/policies/policies';
 import { Footer } from '../../components/footer/footer';
 import { DemoEnquiryPayload, EnquiryModal } from '../../components/enquiry-modal/enquiry-modal';
+import { SeoService } from '../../services/seo.service';
 
 @Component({
   selector: 'app-landing-page',
@@ -42,6 +43,7 @@ import { DemoEnquiryPayload, EnquiryModal } from '../../components/enquiry-modal
 })
 export class LandingPage implements OnInit, OnDestroy {
   private readonly route = inject(ActivatedRoute);
+  private readonly seo = inject(SeoService);
 
   hydrateAllSections = signal(false);
   enquiryModalOpen = signal(false);
@@ -66,6 +68,16 @@ export class LandingPage implements OnInit, OnDestroy {
   }
 
   ngOnInit(): void {
+    this.seo.updatePageSeo({
+      title: 'WedFlow CRM — Workflow & Studio Management for Wedding Photography & Film Studios',
+      description:
+        'WedFlow CRM helps wedding photography and cinematography studios manage bookings, day-wise crew assignments, packages, client records, Raw/Edited storage, and automated emails.',
+      path: '/',
+      breadcrumbs: [{ name: 'Home', path: '/' }],
+      includeSoftwareAndFaq: true,
+      pageType: 'WebPage',
+    });
+
     if (!isPlatformBrowser(this.platformId)) {
       return;
     }

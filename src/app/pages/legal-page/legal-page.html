@@ -3,6 +3,18 @@
 
   <main class="wf-legal">
     <div class="wf-legal__container">
+      <nav class="wf-breadcrumb" aria-label="Breadcrumb">
+        <ol class="wf-breadcrumb__list">
+          <li class="wf-breadcrumb__item">
+            <a class="wf-breadcrumb__link" routerLink="/">Home</a>
+            <span class="wf-breadcrumb__sep" aria-hidden="true">/</span>
+          </li>
+          <li class="wf-breadcrumb__item" aria-current="page">
+            <span class="wf-breadcrumb__current">{{ doc().title }}</span>
+          </li>
+        </ol>
+      </nav>
+
       <a class="wf-legal__back" routerLink="/">
         <span aria-hidden="true">&larr;</span>
         Back to home

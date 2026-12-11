@@ -104,6 +104,48 @@ button[role='switch']:focus-visible {
   }
 }
 
+/* Semantic Breadcrumb Navigation (aligned with BreadcrumbList JSON-LD) */
+.wf-breadcrumb {
+  margin-bottom: 1.5rem;
+
+  &__list {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    font-size: 0.8125rem;
+    color: var(--wf-text-muted);
+  }
+
+  &__item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  &__link {
+    color: var(--wf-text-secondary);
+    text-decoration: none;
+    font-weight: 500;
+
+    &:hover {
+      color: var(--wf-accent);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+  }
+
+  &__sep {
+    color: var(--wf-border-strong);
+  }
+
+  &__current {
+    color: var(--wf-text-primary);
+    font-weight: 600;
+  }
+}
+
 @keyframes wfPulse {
   0%,
   100% {

@@ -1,7 +1,8 @@
-import { Component, computed, signal } from '@angular/core';
+import { Component, OnInit, computed, inject, signal } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { Navbar } from '../../components/navbar/navbar';
 import { Footer } from '../../components/footer/footer';
+import { SeoService } from '../../services/seo.service';
 
 export type BlogCategory = 'All' | 'Crew & Ops' | 'Client Experience' | 'Storage';
 
@@ -21,9 +22,24 @@ export interface BlogArticle {
   templateUrl: './blog.html',
   styleUrl: './blog.scss',
 })
-export class Blog {
+export class Blog implements OnInit {
+  private readonly seo = inject(SeoService);
   selectedCategory = signal<BlogCategory>('All');
   expandedId = signal<string | null>('whatsapp-to-crew-board');
+
+  ngOnInit(): void {
+    this.seo.updatePageSeo({
+      title: 'Studio Journal & Wedding CRM Guides — WedFlow CRM Blog',
+      description:
+        'Practical guides on wedding crew assignment boards, percentage payment schedules, and Raw-to-Deep Archive footage workflows.',
+      path: '/blog',
+      breadcrumbs: [
+        { name: 'Home', path: '/' },
+        { name: 'Blog', path: '/blog' },
+      ],
+      pageType: 'CollectionPage',
+    });
+  }
 
   readonly categories: readonly BlogCategory[] = [
     'All',

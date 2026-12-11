@@ -1,7 +1,8 @@
-import { Component, computed, signal } from '@angular/core';
+import { Component, OnInit, computed, inject, signal } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { Navbar } from '../../components/navbar/navbar';
 import { Footer } from '../../components/footer/footer';
+import { SeoService } from '../../services/seo.service';
 
 export type CompetitorKey = 'studio-ninja' | 'rundown-pro' | 'excel-whatsapp';
 
@@ -26,8 +27,23 @@ interface CompetitorComparison {
   templateUrl: './comparison.html',
   styleUrl: './comparison.scss',
 })
-export class Comparison {
+export class Comparison implements OnInit {
+  private readonly seo = inject(SeoService);
   activeCompetitor = signal<CompetitorKey>('studio-ninja');
+
+  ngOnInit(): void {
+    this.seo.updatePageSeo({
+      title: 'WedFlow CRM vs Studio Ninja, Rundown.pro & Excel — Comparison',
+      description:
+        'Side-by-side comparison of WedFlow CRM against Studio Ninja, Rundown.pro, and manual Excel & WhatsApp workflows for wedding photography studios.',
+      path: '/compare',
+      breadcrumbs: [
+        { name: 'Home', path: '/' },
+        { name: 'Comparison', path: '/compare' },
+      ],
+      pageType: 'WebPage',
+    });
+  }
 
   readonly competitors: readonly CompetitorComparison[] = [
     {
