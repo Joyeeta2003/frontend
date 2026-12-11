@@ -1,4 +1,4 @@
-<section class="wf-pricing" id="pricing" aria-labelledby="wf-pricing-heading">
+<section class="wf-pricing" aria-labelledby="wf-pricing-heading">
   <div class="wf-pricing__container">
     <header class="wf-pricing__header" appRevealOnScroll>
       <div class="wf-pricing__heading-group">
@@ -118,7 +118,7 @@
             type="button"
             class="wf-pricing__cta"
             [class.wf-pricing__cta--primary]="tier.popular"
-            (click)="onSelectPlan(tier.id)"
+            (click)="onSelectPlan(tier)"
           >
             {{ tier.ctaLabel }}
           </button>

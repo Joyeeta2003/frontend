@@ -27,16 +27,16 @@
   }
 
   &__logo {
-    width: 34px;
-    height: 34px;
+    width: auto;
+    height: 5rem;
     object-fit: contain;
     display: block;
     border-radius: var(--wf-radius-sm);
   }
 
   &__logo-fallback {
-    width: 34px;
-    height: 34px;
+    width: 48px;
+    height: 48px;
     border-radius: var(--wf-radius-sm);
     background-color: var(--wf-accent);
     color: var(--wf-on-accent);
@@ -45,8 +45,8 @@
     justify-content: center;
 
     svg {
-      width: 18px;
-      height: 18px;
+      width: 38px;
+      height: 38px;
     }
   }
 

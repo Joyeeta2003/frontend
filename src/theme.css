@@ -31,11 +31,23 @@
   --wf-border-hairline: #e6e2da;
   --wf-border-strong: #d6d0c4;
 
-  /* Single Primary Accent — rgb(40, 86, 116) */
+  /* ========================================================================
+     Primary Accent Presets (uncomment ONLY ONE block to switch theme)
+     ======================================================================== */
+
+  /* Preset A: Deep Slate-Blue (previous accent)
   --wf-accent: rgb(40, 86, 116);
   --wf-accent-hover: rgb(30, 68, 92);
   --wf-accent-soft: rgba(40, 86, 116, 0.08);
   --wf-accent-border: rgba(40, 86, 116, 0.24);
+  --wf-on-accent: #ffffff;
+  */
+
+  /* Preset B: Burnished Editorial Gold (active) */
+  --wf-accent: rgb(161, 112, 21);
+  --wf-accent-hover: rgb(134, 92, 16);
+  --wf-accent-soft: rgba(180, 130, 32, 0.11);
+  --wf-accent-border: rgba(161, 112, 21, 0.3);
   --wf-on-accent: #ffffff;
 
   /* Semantic Status Tints */

@@ -2,6 +2,14 @@ import { Inject, Injectable, PLATFORM_ID, computed, output, signal, Component } 
 import { isPlatformBrowser } from '@angular/common';
 import { RevealOnScrollDirective } from '../../directives/reveal-on-scroll.directive';
 
+export interface PricingPlanSelection {
+  readonly planId: string;
+  readonly planName: string;
+  readonly priceLabel: string;
+  readonly billingCycle: 'annual' | 'monthly';
+  readonly currency: CurrencyCode;
+}
+
 export type CurrencyCode = 'INR' | 'USD';
 
 export interface PricingTier {
@@ -49,7 +57,7 @@ function detectIsIndia(platformId: object): boolean {
 export class Pricing {
   isAnnual = signal(true);
   currency = signal<CurrencyCode>('INR');
-  planSelected = output<string>();
+  planSelected = output<PricingPlanSelection>();
 
   readonly regionLabel = computed(() =>
     this.currency() === 'INR' ? 'India pricing (INR)' : 'International pricing (USD)',
@@ -132,7 +140,13 @@ export class Pricing {
     return annual ? tier.usdAnnual : tier.usdMonthly;
   }
 
-  onSelectPlan(planId: string): void {
-    this.planSelected.emit(planId);
+  onSelectPlan(tier: PricingTier): void {
+    this.planSelected.emit({
+      planId: tier.id,
+      planName: tier.name,
+      priceLabel: this.getDisplayPrice(tier),
+      billingCycle: this.isAnnual() ? 'annual' : 'monthly',
+      currency: this.currency(),
+    });
   }
 }

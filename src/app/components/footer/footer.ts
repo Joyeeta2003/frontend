@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component } from '@angular/core';
 import { RouterModule } from '@angular/router';
 
 @Component({
@@ -9,9 +9,4 @@ import { RouterModule } from '@angular/router';
 })
 export class Footer {
   readonly currentYear = new Date().getFullYear();
-  logoLoadFailed = signal(false);
-
-  onLogoError(): void {
-    this.logoLoadFailed.set(true);
-  }
 }

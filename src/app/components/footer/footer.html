@@ -2,22 +2,12 @@
   <div class="wf-footer__container">
     <div class="wf-footer__grid">
       <div class="wf-footer__brand-col">
-        <a class="wf-footer__brand" href="#top">
-          @if (!logoLoadFailed()) {
-            <img
-              class="wf-footer__logo"
-              src="assests/images/wedflow-logo.png"
-              alt="WedFlow CRM"
-              (error)="onLogoError()"
-            />
-          } @else {
-            <span class="wf-footer__logo-fallback" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z" />
-                <circle cx="12" cy="13" r="3" />
-              </svg>
-            </span>
-          }
+        <a class="wf-footer__brand" routerLink="/">
+          <img
+            class="wf-footer__logo"
+            src="/assests/images/wedflow-logo.png"
+            alt="WedFlow CRM"
+          />
           <span class="wf-footer__wordmark">WedFlow CRM</span>
         </a>
 
