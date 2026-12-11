@@ -35,6 +35,13 @@
       </a>
       <a
         class="wf-navbar__nav-link"
+        routerLink="/compare"
+        routerLinkActive="wf-navbar__nav-link--active"
+      >
+        Compare
+      </a>
+      <a
+        class="wf-navbar__nav-link"
         href="#faq"
         (click)="navigateToSection('faq', $event)"
       >
@@ -112,6 +119,14 @@
           (click)="navigateToSection('pricing', $event)"
         >
           Pricing
+        </a>
+        <a
+          class="wf-navbar__mobile-link"
+          routerLink="/compare"
+          routerLinkActive="wf-navbar__mobile-link--active"
+          (click)="closeMobileMenu()"
+        >
+          Compare
         </a>
         <a
           class="wf-navbar__mobile-link"

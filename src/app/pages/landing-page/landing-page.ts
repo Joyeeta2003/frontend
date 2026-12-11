@@ -18,6 +18,7 @@ import { Pricing, PricingPlanSelection } from '../../components/pricing/pricing'
 import { Testimonials } from '../../components/testimonials/testimonials';
 import { Faq } from '../../components/faq/faq';
 import { Cta } from '../../components/cta/cta';
+import { Policies } from '../../components/policies/policies';
 import { Footer } from '../../components/footer/footer';
 import { DemoEnquiryPayload, EnquiryModal } from '../../components/enquiry-modal/enquiry-modal';
 
@@ -32,6 +33,7 @@ import { DemoEnquiryPayload, EnquiryModal } from '../../components/enquiry-modal
     Testimonials,
     Faq,
     Cta,
+    Policies,
     Footer,
     EnquiryModal,
   ],

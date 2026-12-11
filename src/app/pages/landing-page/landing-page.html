@@ -69,6 +69,16 @@
         </div>
       }
     </div>
+
+    <div id="policies">
+      @defer (on viewport; when hydrateAllSections(); prefetch on idle) {
+        <app-policies></app-policies>
+      } @placeholder {
+        <div class="wf-defer-skeleton" aria-hidden="true">
+          <div class="wf-defer-skeleton__bar"></div>
+        </div>
+      }
+    </div>
   </main>
 
   @defer (on viewport; when hydrateAllSections(); prefetch on idle) {
